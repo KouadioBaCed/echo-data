@@ -211,7 +211,6 @@ export default function LoginPage() {
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     required
-                    pattern="[+0-9 ().-]{8,20}"
                     className="field"
                     placeholder="+225 07 XX XX XX XX"
                   />

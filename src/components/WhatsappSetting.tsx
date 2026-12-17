@@ -56,7 +56,6 @@ export default function WhatsappSetting({ userId }: { userId: string }) {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               required
-              pattern="[+0-9 ().-]{8,20}"
               className="field"
               placeholder="+225 07 XX XX XX XX"
             />
