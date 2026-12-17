@@ -1,4 +1,4 @@
-import { Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, ChevronDown, LayoutGrid, Mail, MessageCircle, Phone, User } from 'lucide-react';
 import { useState } from 'react';
 import { contactService } from '../config/firebase';
 
@@ -44,29 +44,37 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-12 sm:py-16 lg:py-24 overflow-hidden">
-      {/* Background image avec overlay */}
-      <div className="absolute inset-0 z-0">
+    <section id="contact" className="theme-dark relative py-12 sm:py-16 lg:py-24 overflow-hidden">
+      {/* Fond : globe de données, réseau, vagues */}
+      <div className="absolute inset-0 z-0 hero-bg" aria-hidden="true">
         <img
           src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&h=1080&fit=crop"
           alt="Contact Background"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover opacity-[0.05] mix-blend-screen"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/97 via-slate-900/95 to-teal-900/97"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-teal-500/20 via-transparent to-cyan-500/20"></div>
+        <div className="data-globe hidden md:block">
+          <div className="globe-orbit"></div>
+          <div className="globe-orbit globe-orbit-2"></div>
+        </div>
+        <div className="dot-pattern absolute top-24 right-10 w-56 h-72 opacity-60 hidden md:block"></div>
+        <div className="contact-wave contact-wave-l"></div>
+        <div className="contact-wave contact-wave-r"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-14 lg:mb-20">
-          <div className="inline-block mb-3 sm:mb-4">
-            <span className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg">
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="flex items-center justify-center gap-4 sm:gap-6 mb-4">
+            <span className="h-px w-12 sm:w-48 bg-gradient-to-r from-transparent to-teal-400/70"></span>
+            <span className="inline-flex items-center gap-2 border border-teal-400/40 bg-cyan-600/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold font-display tracking-wide shadow-[0_0_20px_rgba(0,229,255,0.2)]">
+              <Mail size={15} className="text-brand-cyan" />
               CONTACTEZ-NOUS
             </span>
+            <span className="h-px w-12 sm:w-48 bg-gradient-to-l from-transparent to-teal-400/70"></span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white mb-4 sm:mb-6 leading-tight px-2">
-            Parlons de votre <span className="bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">projet</span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white mb-4 sm:mb-6 leading-tight tracking-tight px-2">
+            Parlons de votre <span className="text-gradient">projet</span>
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed px-2">
+          <p className="text-base sm:text-lg lg:text-xl text-[#C5D3E6] max-w-3xl mx-auto leading-relaxed px-2">
             Une question sur nos formations ou services ? Notre équipe est à votre écoute
             pour vous accompagner dans votre projet.
           </p>
@@ -75,46 +83,46 @@ export default function Contact() {
         <div className="flex justify-center">
           {/* <div>
             <div className="space-y-6 mb-8">
-              <div className="group bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-105">
+              <div className="group bg-brand-card/70 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-brand-line hover:border-teal-400/40 hover:shadow-glow transition-all duration-300 hover:-translate-y-1">
                 <div className="flex items-start gap-5">
-                  <div className="w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl group-hover:rotate-6 transition-transform">
+                  <div className="w-16 h-16 bg-brand-gradient rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl group-hover:rotate-6 transition-transform">
                     <Phone className="text-white" size={28} />
                   </div>
                   <div>
                     <h3 className="font-bold text-white mb-3 text-lg">Téléphone</h3>
-                    <p className="text-gray-200 text-base">+225 07 19 23 10 74</p>
+                    <p className="text-brand-muted text-base">+225 07 19 23 10 74</p>
                   </div>
                 </div>
               </div>
 
-              <div className="group bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-105">
+              <div className="group bg-brand-card/70 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-brand-line hover:border-teal-400/40 hover:shadow-glow transition-all duration-300 hover:-translate-y-1">
                 <div className="flex items-start gap-5">
-                  <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl group-hover:rotate-6 transition-transform">
+                  <div className="w-16 h-16 bg-brand-gradient rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl group-hover:rotate-6 transition-transform">
                     <Mail className="text-white" size={28} />
                   </div>
                   <div>
                     <h3 className="font-bold text-white mb-3 text-lg">Email</h3>
-                    <p className="text-gray-200 text-base">contact@echodata.ci</p>
-                    <p className="text-gray-200 text-base">formation@echodata.ci</p>
+                    <p className="text-brand-muted text-base">contact@echodata.ci</p>
+                    <p className="text-brand-muted text-base">formation@echodata.ci</p>
                   </div>
                 </div>
               </div>
 
-              <div className="group bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-105">
+              <div className="group bg-brand-card/70 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-brand-line hover:border-teal-400/40 hover:shadow-glow transition-all duration-300 hover:-translate-y-1">
                 <div className="flex items-start gap-5">
-                  <div className="w-16 h-16 bg-gradient-to-br from-rose-500 to-pink-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl group-hover:rotate-6 transition-transform">
+                  <div className="w-16 h-16 bg-brand-gradient rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl group-hover:rotate-6 transition-transform">
                     <MapPin className="text-white" size={28} />
                   </div>
                   <div>
                     <h3 className="font-bold text-white mb-3 text-lg">Adresse</h3>
-                    <p className="text-gray-200 text-base">Abidjan, Cocody</p>
-                    <p className="text-gray-200 text-base">Côte d'Ivoire</p>
+                    <p className="text-brand-muted text-base">Abidjan, Cocody</p>
+                    <p className="text-brand-muted text-base">Côte d'Ivoire</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="relative overflow-hidden bg-gradient-to-br from-teal-500 via-cyan-500 to-sky-600 rounded-3xl p-10 text-gray-900 shadow-2xl border-2 border-white/30">
+            <div className="relative overflow-hidden bg-brand-gradient rounded-3xl p-6 sm:p-10 text-brand-fg shadow-glow border border-white/20">
               <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/20 rounded-full blur-3xl"></div>
               <div className="relative">
                 <h3 className="text-3xl font-extrabold mb-6 text-white drop-shadow-lg">Horaires d'ouverture</h3>
@@ -136,12 +144,14 @@ export default function Contact() {
             </div>
           </div> */}
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl border border-gray-100 w-full max-w-2xl">
-            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+          <div className="contact-card w-full max-w-xl p-5 sm:p-8 lg:p-10">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               <div>
-                <label htmlFor="name" className="block text-xs sm:text-sm font-bold text-gray-900 mb-2 sm:mb-3">
+                <label htmlFor="name" className="block text-sm font-bold text-white font-display mb-2">
                   Nom complet *
                 </label>
+                <div className="relative">
+                  <User className="field-icon top-1/2 -translate-y-1/2" size={18} />
                 <input
                   type="text"
                   id="name"
@@ -149,15 +159,18 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-all hover:border-gray-300 text-sm sm:text-base"
+                  className="field"
                   placeholder="Votre nom"
                 />
+                </div>
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-xs sm:text-sm font-bold text-gray-900 mb-2 sm:mb-3">
+                <label htmlFor="email" className="block text-sm font-bold text-white font-display mb-2">
                   Email *
                 </label>
+                <div className="relative">
+                  <Mail className="field-icon top-1/2 -translate-y-1/2" size={18} />
                 <input
                   type="email"
                   id="email"
@@ -165,37 +178,43 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-all hover:border-gray-300 text-sm sm:text-base"
+                  className="field"
                   placeholder="votre@email.com"
                 />
+                </div>
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-xs sm:text-sm font-bold text-gray-900 mb-2 sm:mb-3">
+                <label htmlFor="phone" className="block text-sm font-bold text-white font-display mb-2">
                   Téléphone
                 </label>
+                <div className="relative">
+                  <Phone className="field-icon top-1/2 -translate-y-1/2" size={18} />
                 <input
                   type="tel"
                   id="phone"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-all hover:border-gray-300 text-sm sm:text-base"
+                  className="field"
                   placeholder="+225 XX XX XX XX XX"
                 />
+                </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-xs sm:text-sm font-bold text-gray-900 mb-2 sm:mb-3">
+                <label htmlFor="subject" className="block text-sm font-bold text-white font-display mb-2">
                   Sujet *
                 </label>
+                <div className="relative">
+                  <LayoutGrid className="field-icon top-1/2 -translate-y-1/2" size={18} />
                 <select
                   id="subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-all hover:border-gray-300 text-sm sm:text-base"
+                  className="field appearance-none pr-11 cursor-pointer"
                 >
                   <option value="">Sélectionnez un sujet</option>
                   <option value="formation-inphb">Formation INPHB</option>
@@ -204,12 +223,16 @@ export default function Contact() {
                   <option value="partenariat">Partenariat</option>
                   <option value="autre">Autre</option>
                 </select>
+                  <ChevronDown className="field-chevron" size={18} />
+                </div>
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs sm:text-sm font-bold text-gray-900 mb-2 sm:mb-3">
+                <label htmlFor="message" className="block text-sm font-bold text-white font-display mb-2">
                   Message *
                 </label>
+                <div className="relative">
+                  <MessageCircle className="field-icon top-4" size={18} />
                 <textarea
                   id="message"
                   name="message"
@@ -217,20 +240,21 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   rows={4}
-                  className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-all resize-none hover:border-gray-300 text-sm sm:text-base"
+                  className="field resize-y min-h-[110px]"
                   placeholder="Décrivez votre besoin..."
                 />
+                </div>
               </div>
 
               {submitStatus === 'success' && (
-                <div className="flex items-center gap-2 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700">
+                <div className="flex items-center gap-2 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-300">
                   <CheckCircle className="w-5 h-5 flex-shrink-0" />
                   <p className="text-sm font-medium">Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.</p>
                 </div>
               )}
 
               {submitStatus === 'error' && (
-                <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700">
+                <div className="flex items-center gap-2 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
                   <p className="text-sm font-medium">Une erreur est survenue. Veuillez réessayer plus tard.</p>
                 </div>
@@ -239,7 +263,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-3 sm:py-4 lg:py-5 rounded-lg sm:rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 font-bold flex items-center justify-center gap-2 sm:gap-3 shadow-xl text-sm sm:text-base lg:text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full btn-brand py-3.5 sm:py-4 rounded-2xl flex items-center justify-center gap-2 sm:gap-3 shadow-[0_0_30px_rgba(0,229,255,0.35)] text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 {isSubmitting ? (
                   <>
@@ -249,7 +273,7 @@ export default function Contact() {
                 ) : (
                   <>
                     Envoyer le message
-                    <Send className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
+                    <Send className="w-4 h-4 sm:w-5 sm:h-5" />
                   </>
                 )}
               </button>

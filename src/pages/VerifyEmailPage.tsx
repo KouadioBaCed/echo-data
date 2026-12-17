@@ -79,32 +79,32 @@ export default function VerifyEmailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-cyan-50 flex items-center justify-center px-4">
+    <div className="min-h-screen auth-page flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         <Link
           to="/"
-          className="inline-flex items-center text-gray-600 hover:text-teal-600 mb-8 transition-colors"
+          className="inline-flex items-center text-brand-muted hover:text-brand-accent mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour au site
         </Link>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8 text-center">
-          <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Mail className="w-10 h-10 text-teal-600" />
+        <div className="auth-card p-6 sm:p-9 text-center">
+          <div className="w-20 h-20 bg-teal-400/15 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Mail className="w-10 h-10 text-brand-accent" />
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">
+          <h1 className="text-2xl font-bold text-brand-fg mb-2">
             Vérification de l'email
           </h1>
-          <p className="text-gray-600 mb-6">
+          <p className="text-brand-muted mb-6">
             Un email de vérification a été envoyé à{' '}
-            <strong className="text-teal-600">{currentUser.email}</strong>
+            <strong className="text-brand-accent">{currentUser.email}</strong>
           </p>
 
-          <div className="bg-gray-50 rounded-lg p-4 mb-6">
-            <h3 className="font-medium text-gray-800 mb-2">Instructions :</h3>
-            <ol className="text-sm text-gray-600 text-left space-y-2">
+          <div className="bg-brand-night rounded-lg p-4 mb-6">
+            <h3 className="font-medium text-brand-fg mb-2">Instructions :</h3>
+            <ol className="text-sm text-brand-muted text-left space-y-2">
               <li>1. Ouvrez votre boîte email</li>
               <li>2. Cherchez l'email de EchoData</li>
               <li>3. Cliquez sur le lien de vérification</li>
@@ -113,14 +113,14 @@ export default function VerifyEmailPage() {
           </div>
 
           {message && (
-            <div className="bg-green-50 border border-green-200 text-green-600 px-4 py-3 rounded-lg mb-4 flex items-center justify-center">
+            <div className="bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-3 rounded-lg mb-4 flex items-center justify-center">
               <CheckCircle className="w-5 h-5 mr-2" />
               {message}
             </div>
           )}
 
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg mb-4 text-sm">
+            <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded-lg mb-4 text-sm">
               {error}
             </div>
           )}
@@ -129,7 +129,7 @@ export default function VerifyEmailPage() {
             <button
               onClick={handleCheckVerification}
               disabled={loading}
-              className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 disabled:opacity-50 flex items-center justify-center"
+              className="w-full btn-brand py-3.5 shadow-[0_0_25px_rgba(0,229,255,0.3)] disabled:opacity-50 flex items-center justify-center"
             >
               {loading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -144,7 +144,7 @@ export default function VerifyEmailPage() {
             <button
               onClick={handleResendEmail}
               disabled={resendLoading || cooldown > 0}
-              className="w-full border-2 border-teal-600 text-teal-600 py-3 rounded-lg font-semibold hover:bg-teal-50 transition-all duration-300 disabled:opacity-50 flex items-center justify-center"
+              className="w-full border border-brand-line text-brand-fg py-3.5 rounded-xl font-semibold font-display hover:border-teal-400/60 hover:text-brand-accent transition-all duration-300 disabled:opacity-50 flex items-center justify-center"
             >
               {resendLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -159,13 +159,13 @@ export default function VerifyEmailPage() {
             </button>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-gray-100">
-            <p className="text-sm text-gray-500 mb-3">
+          <div className="mt-6 pt-6 border-t border-brand-line">
+            <p className="text-sm text-brand-muted mb-3">
               Mauvaise adresse email ?
             </p>
             <button
               onClick={handleLogout}
-              className="text-teal-600 hover:underline font-medium text-sm"
+              className="text-brand-accent hover:underline font-medium text-sm"
             >
               Se déconnecter et réessayer
             </button>

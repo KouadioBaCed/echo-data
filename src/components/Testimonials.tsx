@@ -33,13 +33,13 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section className="py-20 bg-brand-navy relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl font-bold text-brand-fg mb-4">
             Ce que disent nos étudiants
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-brand-muted max-w-3xl mx-auto">
             Découvrez les témoignages de ceux qui ont transformé leur carrière grâce à nos formations.
           </p>
         </div>
@@ -48,18 +48,18 @@ export default function Testimonials() {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+              className="card-dark p-6"
             >
               {/* Photo de profil */}
               <div className="flex items-center mb-4">
                 <img
                   src={testimonial.image}
                   alt={testimonial.name}
-                  className="w-16 h-16 rounded-full object-cover border-4 border-blue-100"
+                  className="w-16 h-16 rounded-full object-cover border-4 border-brand-line"
                 />
                 <div className="ml-4">
-                  <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
-                  <p className="text-sm text-gray-600">{testimonial.role}</p>
+                  <h4 className="font-bold text-brand-fg">{testimonial.name}</h4>
+                  <p className="text-sm text-brand-muted">{testimonial.role}</p>
                 </div>
               </div>
 
@@ -73,7 +73,7 @@ export default function Testimonials() {
               {/* Citation */}
               <div className="relative">
                 <Quote className="absolute -top-2 -left-2 text-blue-200" size={24} />
-                <p className="text-gray-700 italic pl-6">
+                <p className="text-brand-light italic pl-6">
                   {testimonial.text}
                 </p>
               </div>
@@ -82,23 +82,23 @@ export default function Testimonials() {
         </div>
 
         {/* Section statistiques */}
-        <div className="mt-16 bg-white rounded-2xl p-12 shadow-xl">
+        <div className="mt-16 card-dark p-6 sm:p-12">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">95%</div>
-              <p className="text-gray-600">Taux de satisfaction</p>
+              <div className="text-4xl font-bold text-brand-accent mb-2">95%</div>
+              <p className="text-brand-muted">Taux de satisfaction</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">100+</div>
-              <p className="text-gray-600">Étudiants formés</p>
+              <div className="text-4xl font-bold text-brand-accent mb-2">100+</div>
+              <p className="text-brand-muted">Étudiants formés</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">50+</div>
-              <p className="text-gray-600">Admis à l'INPHB</p>
+              <div className="text-4xl font-bold text-brand-accent mb-2">50+</div>
+              <p className="text-brand-muted">Admis à l'INPHB</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">4.9/5</div>
-              <p className="text-gray-600">Note moyenne</p>
+              <div className="text-4xl font-bold text-brand-accent mb-2">4.9/5</div>
+              <p className="text-brand-muted">Note moyenne</p>
             </div>
           </div>
         </div>

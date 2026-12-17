@@ -49,6 +49,7 @@ export interface QuizScore {
 export interface FirestoreUser {  
   id: string;
   email: string;
+  whatsapp?: string;
   email_verified: boolean;
   created_at?: string;
   last_login?: string;
@@ -58,6 +59,7 @@ export interface FirestoreUser {
 export interface UserStats {
   user_email: string;
   user_id: string;
+  user_whatsapp?: string;
   total_quizzes: number;
   avg_percentage: number;
   best_info: number | null;
@@ -186,6 +188,7 @@ export const adminService = {
         return {
           id: doc.id,
           email: data.email,
+          whatsapp: data.whatsapp || undefined,
           email_verified: data.email_verified || false,
           created_at: data.created_at?.toDate?.()?.toISOString() || data.created_at,
           last_login: data.last_login?.toDate?.()?.toISOString() || data.last_login,
@@ -300,6 +303,7 @@ export const adminService = {
         return {
           user_id: user.id,
           user_email: user.email,
+          user_whatsapp: user.whatsapp,
           total_quizzes: userScores.length,
           avg_percentage: userScores.length > 0
             ? Math.round(userScores.reduce((acc, s) => acc + s.percentage, 0) / userScores.length)
@@ -448,3 +452,28 @@ export const contactService = {
 };
 
 export default app;
+
+// Service Profil utilisateur
+export const profileService = {
+  // Lire le numéro WhatsApp de l'utilisateur
+  async getWhatsapp(userId: string): Promise<string> {
+    try {
+      const snap = await getDoc(doc(db, 'users', userId));
+      return (snap.exists() && snap.data().whatsapp) || '';
+    } catch (error) {
+      console.error('Error fetching whatsapp:', error);
+      return '';
+    }
+  },
+
+  // Enregistrer / modifier le numéro WhatsApp
+  async updateWhatsapp(userId: string, whatsapp: string): Promise<boolean> {
+    try {
+      await setDoc(doc(db, 'users', userId), { whatsapp }, { merge: true });
+      return true;
+    } catch (error) {
+      console.error('Error updating whatsapp:', error);
+      return false;
+    }
+  }
+};

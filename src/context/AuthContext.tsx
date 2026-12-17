@@ -14,7 +14,7 @@ import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 interface AuthContextType {
   currentUser: User | null;
   loading: boolean;
-  signup: (email: string, password: string) => Promise<void>;
+  signup: (email: string, password: string, whatsapp: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   sendVerificationEmail: () => Promise<void>;
@@ -39,12 +39,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  async function signup(email: string, password: string) {
+  async function signup(email: string, password: string, whatsapp: string) {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
     // Enregistrer l'utilisateur dans Firestore
     await setDoc(doc(db, 'users', userCredential.user.uid), {
       email: email,
+      whatsapp: whatsapp,
       created_at: serverTimestamp(),
       email_verified: false
     });

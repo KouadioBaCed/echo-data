@@ -1,43 +1,59 @@
-import { Facebook, Linkedin, Twitter, Instagram, Mail, Phone } from 'lucide-react';
+import { ChevronRight, GraduationCap, Phone, Settings } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
-          <div className="col-span-2 sm:col-span-2 lg:col-span-1 flex flex-col items-center sm:items-start">
+    <footer className="theme-dark footer-bg text-white relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <svg className="footer-network" viewBox="0 0 300 200" fill="none">
+          <g stroke="rgba(0,229,255,0.35)" strokeWidth="0.6">
+            <path d="M40 30 L110 55 L180 20 L250 60 L210 120 L130 100 L110 55 M180 20 L210 120 M250 60 L290 15 M130 100 L170 170 L210 120 M250 60 L290 110" />
+          </g>
+          <g fill="#00E5FF">
+            <circle cx="40" cy="30" r="2" /><circle cx="110" cy="55" r="2.5" /><circle cx="180" cy="20" r="2" />
+            <circle cx="250" cy="60" r="3" /><circle cx="210" cy="120" r="2.5" /><circle cx="130" cy="100" r="2" />
+            <circle cx="290" cy="15" r="2" /><circle cx="170" cy="170" r="2" /><circle cx="290" cy="110" r="2.5" />
+          </g>
+        </svg>
+        <div className="dot-pattern absolute top-0 left-0 w-56 h-64 opacity-50"></div>
+        <div className="dot-pattern absolute bottom-16 right-0 w-48 h-48 opacity-40"></div>
+        <div className="footer-wave footer-wave-l"></div>
+        <div className="footer-wave footer-wave-r"></div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-8 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 mb-10 sm:mb-14">
+          <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center sm:items-start lg:pr-10">
             <img
-              src="/logos/download.png"
+              src="/logos/echodata-cyan.png"
               alt="EchoData Logo"
-              className="h-32 sm:h-40 lg:h-48 w-auto mb-4 sm:mb-6 drop-shadow-lg"
+              className="h-11 sm:h-14 w-auto mb-4 mt-2"
             />
-            {/* <p className="text-gray-400 mb-4 leading-relaxed">
+            {/* <p className="text-brand-muted mb-4 leading-relaxed">
               Votre partenaire de confiance pour la formation et la transformation digitale en Côte d'Ivoire.
             </p> */}
             {/* <div className="flex gap-4">
               <a
                 href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
+                className="w-10 h-10 bg-brand-card rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
               >
                 <Facebook size={20} />
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
+                className="w-10 h-10 bg-brand-card rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
               >
                 <Linkedin size={20} />
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
+                className="w-10 h-10 bg-brand-card rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
               >
                 <Twitter size={20} />
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
+                className="w-10 h-10 bg-brand-card rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
               >
                 <Instagram size={20} />
               </a>
@@ -45,7 +61,7 @@ export default function Footer() {
                 href="https://wa.me/2250719231074?text=Bonjour%20EchoData%2C%20je%20souhaite%20avoir%20plus%20d%27informations."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"
+                className="w-10 h-10 bg-brand-card rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"
                 aria-label="WhatsApp"
               >
                 <svg
@@ -60,86 +76,108 @@ export default function Footer() {
             </div> */}
           </div>
 
-          <div>
-            <h4 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4">Formations</h4>
-            <ul className="space-y-1.5 sm:space-y-2 text-gray-400 text-sm sm:text-base">
+          <div className="footer-col">
+            <h4 className="text-white font-display font-bold text-lg sm:text-xl mb-5 flex items-center gap-3">
+              <GraduationCap className="text-brand-cyan drop-shadow-[0_0_6px_rgba(0,229,255,0.7)]" size={24} />
+              Formations
+            </h4>
+            <ul className="space-y-3 text-[#C5D3E6] text-sm sm:text-base">
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   Préparation concours INPHB
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   Analyse des données
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   Visualisation
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   Machine Learning
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   SQL/Python
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   Data Engineering
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#formation" className="hover:text-teal-400 transition-colors">
+                <a href="#formation" className="footer-link">
                   Business Intelligence
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4">Services</h4>
-            <ul className="space-y-1.5 sm:space-y-2 text-gray-400 text-sm sm:text-base">
+          <div className="footer-col">
+            <h4 className="text-white font-display font-bold text-lg sm:text-xl mb-5 flex items-center gap-3">
+              <Settings className="text-brand-cyan drop-shadow-[0_0_6px_rgba(0,229,255,0.7)]" size={24} />
+              Services
+            </h4>
+            <ul className="space-y-3 text-[#C5D3E6] text-sm sm:text-base">
               <li>
-                <a href="#services" className="hover:text-teal-400 transition-colors">
+                <a href="#services" className="footer-link">
                   Analyse & traitement
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-teal-400 transition-colors">
+                <a href="#services" className="footer-link">
                   Visualisation des données
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-teal-400 transition-colors">
+                <a href="#services" className="footer-link">
                   Machine Learning
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-teal-400 transition-colors">
+                <a href="#services" className="footer-link">
                   Business Intelligence
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-teal-400 transition-colors">
+                <a href="#services" className="footer-link">
                   Data Engineering
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-teal-400 transition-colors">
+                <a href="#services" className="footer-link">
                   Développement Web
+                  <ChevronRight size={15} className="footer-chevron" />
                 </a>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4">Contact</h4>
-            <ul className="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
+          <div className="footer-col">
+            <h4 className="text-white font-display font-bold text-lg sm:text-xl mb-5 flex items-center gap-3">
+              <Phone className="text-brand-cyan drop-shadow-[0_0_6px_rgba(0,229,255,0.7)]" size={24} />
+              Contact
+            </h4>
+            <ul className="space-y-3 text-[#C5D3E6] text-sm sm:text-base">
               <li className="flex items-center gap-2">
                 <Phone size={14} className="flex-shrink-0 sm:w-4 sm:h-4" />
                 <span>+225 07 19 23 10 74</span>
@@ -158,19 +196,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-6 sm:pt-8">
+        <div className="divider-glow footer-divider mb-6 sm:mb-8"></div>
+        <div>
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
-            <p className="text-gray-400 text-xs sm:text-sm text-center sm:text-left">
-              © {currentYear} EchoData. Tous droits réservés.
+            <p className="text-[#C5D3E6] text-xs sm:text-sm text-center sm:text-left">
+              © {currentYear} <span className="text-brand-cyan font-semibold">EchoData</span>. Tous droits réservés.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-400">
-              <a href="#" className="hover:text-teal-400 transition-colors">
+            <div className="footer-legal flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-[#C5D3E6]">
+              <a href="#" className="hover:text-brand-accent transition-colors">
                 Mentions légales
               </a>
-              <a href="#" className="hover:text-teal-400 transition-colors">
+              <a href="#" className="hover:text-brand-accent transition-colors">
                 Politique de confidentialité
               </a>
-              <a href="#" className="hover:text-teal-400 transition-colors">
+              <a href="#" className="hover:text-brand-accent transition-colors">
                 CGV
               </a>
             </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Brain, Clock, ChevronRight, Trophy, ArrowLeft, CheckCircle } from 'lucide-react';
+import QuizIcon from './QuizIcon';
 import { useAuth } from '../context/AuthContext';
 import { quizScoreService, QuizScore } from '../config/firebase';
 
@@ -494,8 +495,8 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
 
   const getScoreMessage = () => {
     const percentage = (score / questions.length) * 100;
-    if (percentage >= 80) return { message: 'Excellent ! Vous maîtrisez bien les bases !', color: 'text-green-600' };
-    if (percentage >= 60) return { message: 'Bon travail ! Continuez à vous entraîner.', color: 'text-blue-600' };
+    if (percentage >= 80) return { message: 'Excellent ! Vous maîtrisez bien les bases !', color: 'text-green-500' };
+    if (percentage >= 60) return { message: 'Bon travail ! Continuez à vous entraîner.', color: 'text-brand-accent' };
     if (percentage >= 40) return { message: 'Pas mal, mais il faut réviser encore.', color: 'text-yellow-600' };
     return { message: 'Continuez vos efforts, la pratique fait la perfection !', color: 'text-orange-600' };
   };
@@ -503,11 +504,11 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
   const getQuizInfo = (type: QuizType) => {
     switch (type) {
       case 'info':
-        return { name: 'Informatique', icon: '💻', gradient: 'from-purple-500 to-blue-500', desc: 'Architecture, algorithmes, binaire...' };
+        return { name: 'Informatique', icon: 'info', gradient: 'from-purple-500 to-blue-500', desc: 'Architecture, algorithmes, binaire...' };
       case 'proba':
-        return { name: 'Probabilités & Stats', icon: '📊', gradient: 'from-green-500 to-teal-500', desc: 'Lois, espérance, probabilités...' };
+        return { name: 'Probabilités & Stats', icon: 'proba', gradient: 'from-green-500 to-teal-500', desc: 'Lois, espérance, probabilités...' };
       case 'mathgen':
-        return { name: 'Math Général', icon: '📐', gradient: 'from-red-500 to-orange-500', desc: 'Groupes, matrices, analyse...' };
+        return { name: 'Math Général', icon: 'mathgen', gradient: 'from-red-500 to-orange-500', desc: 'Groupes, matrices, analyse...' };
     }
   };
 
@@ -521,14 +522,14 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
         <div className="space-y-6">
           <button
             onClick={onBack}
-            className="flex items-center text-gray-600 hover:text-teal-600 transition-colors"
+            className="flex items-center text-brand-muted hover:text-brand-accent transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Retour au tableau de bord
           </button>
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-600 mx-auto"></div>
-            <p className="text-gray-500 mt-4">Chargement...</p>
+            <p className="text-brand-muted mt-4">Chargement...</p>
           </div>
         </div>
       );
@@ -539,26 +540,26 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
         <div className="space-y-6">
           <button
             onClick={onBack}
-            className="flex items-center text-gray-600 hover:text-teal-600 transition-colors"
+            className="flex items-center text-brand-muted hover:text-brand-accent transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Retour au tableau de bord
           </button>
 
-          <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
+          <div className="account-card p-8 text-center">
             <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="w-10 h-10 text-green-600" />
+              <CheckCircle className="w-10 h-10 text-green-500" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">Félicitations !</h2>
-            <p className="text-gray-600 mb-6">Vous avez complété tous les quiz disponibles.</p>
+            <h2 className="text-2xl font-bold text-brand-fg mb-2">Félicitations !</h2>
+            <p className="text-brand-muted mb-6">Vous avez complété tous les quiz disponibles.</p>
             <div className="grid grid-cols-3 gap-4">
               {(['info', 'proba', 'mathgen'] as QuizType[]).map(type => {
                 const info = getQuizInfo(type);
                 return (
-                  <div key={type} className="bg-gray-50 rounded-xl p-4 flex flex-col items-center gap-2">
-                    <span className="text-3xl">{info.icon}</span>
-                    <p className="font-medium text-gray-800 text-sm">{info.name}</p>
-                    <p className="text-xs text-green-600 flex items-center gap-1">
+                  <div key={type} className="bg-brand-night rounded-xl p-4 flex flex-col items-center gap-2">
+                    <QuizIcon type={info.icon} size={24} tile />
+                    <p className="font-medium text-brand-fg text-sm">{info.name}</p>
+                    <p className="text-xs text-green-500 flex items-center gap-1">
                       <CheckCircle size={12} /> Complété
                     </p>
                   </div>
@@ -567,7 +568,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
             </div>
             <button
               onClick={onBack}
-              className="mt-6 bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg transition-all"
+              className="mt-6 bg-brand-gradient text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg transition-all"
             >
               Voir mes scores
             </button>
@@ -580,7 +581,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
       <div className="space-y-6">
         <button
           onClick={onBack}
-          className="flex items-center text-gray-600 hover:text-teal-600 transition-colors"
+          className="flex items-center text-brand-muted hover:text-brand-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour au tableau de bord
@@ -588,24 +589,24 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
 
         <div className="text-center mb-8">
           <Brain className="mx-auto mb-4 text-purple-600" size={48} />
-          <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+          <h2 className="text-3xl font-bold mb-2 bg-brand-gradient bg-clip-text text-transparent">
             Choisissez votre Quiz
           </h2>
-          <p className="text-gray-600">Testez vos connaissances et suivez votre progression</p>
+          <p className="text-brand-muted">Testez vos connaissances et suivez votre progression</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           {availableQuizzes.map(type => {
             const info = getQuizInfo(type);
             return (
-              <div key={type} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+              <div key={type} className="account-card overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-teal-400/40">
                 <div className={`h-32 bg-gradient-to-br ${info.gradient} flex items-center justify-center`}>
-                  <span className="text-5xl">{info.icon}</span>
+                  <QuizIcon type={info.icon} size={36} tile />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">{info.name}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{info.desc}</p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                  <h3 className="text-xl font-bold text-brand-fg mb-2">{info.name}</h3>
+                  <p className="text-brand-muted text-sm mb-4">{info.desc}</p>
+                  <div className="flex items-center justify-between text-sm text-brand-muted mb-4">
                     <span>7 questions</span>
                     <span>~7 min</span>
                   </div>
@@ -634,13 +635,13 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
       <div className="space-y-6">
         <button
           onClick={onBack}
-          className="flex items-center text-gray-600 hover:text-teal-600 transition-colors"
+          className="flex items-center text-brand-muted hover:text-brand-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour au tableau de bord
         </button>
 
-        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div className="account-card overflow-hidden">
           <div className={`h-40 bg-gradient-to-r ${quizInfo.gradient} flex items-center justify-center`}>
             <div className="text-center text-white">
               <Trophy className="mx-auto mb-2" size={48} />
@@ -666,8 +667,8 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div>
-                    <div className="text-4xl font-bold text-gray-900">{score}/{questions.length}</div>
-                    <div className="text-lg text-gray-600">{percentage}%</div>
+                    <div className="text-4xl font-bold text-brand-fg">{score}/{questions.length}</div>
+                    <div className="text-lg text-brand-muted">{percentage}%</div>
                   </div>
                 </div>
               </div>
@@ -676,7 +677,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
 
             {/* Corrigé */}
             <div className="border-t pt-6">
-              <h4 className="text-lg font-bold text-gray-800 mb-4">Corrigé</h4>
+              <h4 className="text-lg font-bold text-brand-fg mb-4">Corrigé</h4>
               <div className="space-y-3 max-h-96 overflow-y-auto">
                 {questions.map((q, index) => {
                   const userAnswer = userAnswers[index];
@@ -684,19 +685,19 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
                   const noAnswer = userAnswer === null;
 
                   return (
-                    <div key={q.id} className={`p-4 rounded-lg ${wasCorrect ? 'bg-green-50 border border-green-200' : noAnswer ? 'bg-gray-50 border border-gray-200' : 'bg-red-50 border border-red-200'}`}>
+                    <div key={q.id} className={`p-4 rounded-lg ${wasCorrect ? 'bg-green-500/10 border border-green-500/30' : noAnswer ? 'bg-brand-night border border-brand-line' : 'bg-red-500/10 border border-red-500/30'}`}>
                       <div className="flex items-start gap-3">
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center text-white text-sm font-bold ${wasCorrect ? 'bg-green-500' : noAnswer ? 'bg-gray-400' : 'bg-red-500'}`}>
                           {index + 1}
                         </div>
                         <div className="flex-1">
-                          <p className="font-medium text-gray-800 text-sm">{q.question}</p>
-                          <p className="text-xs text-gray-600 mt-1">
-                            Réponse : <span className="font-semibold text-green-600">{q.options[q.correctAnswer]}</span>
+                          <p className="font-medium text-brand-fg text-sm">{q.question}</p>
+                          <p className="text-xs text-brand-muted mt-1">
+                            Réponse : <span className="font-semibold text-green-500">{q.options[q.correctAnswer]}</span>
                             {!wasCorrect && !noAnswer && (
-                              <span className="text-red-600 ml-2">(Vous : {q.options[userAnswer!]})</span>
+                              <span className="text-red-500 ml-2">(Vous : {q.options[userAnswer!]})</span>
                             )}
-                            {noAnswer && <span className="text-gray-500 ml-2">(Pas de réponse)</span>}
+                            {noAnswer && <span className="text-brand-muted ml-2">(Pas de réponse)</span>}
                           </p>
                         </div>
                       </div>
@@ -709,7 +710,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
             <div className="flex gap-4 mt-6">
               <button
                 onClick={onBack}
-                className="flex-1 bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                className="flex-1 bg-brand-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 Retour au tableau de bord
               </button>
@@ -726,7 +727,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
       <div className="space-y-6">
         <div className="text-center py-12">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-600 mx-auto"></div>
-          <p className="text-gray-500 mt-4">Chargement du quiz...</p>
+          <p className="text-brand-muted mt-4">Chargement du quiz...</p>
         </div>
       </div>
     );
@@ -750,12 +751,12 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
       onCopy={preventCopy}
       style={{ WebkitUserSelect: 'none', userSelect: 'none' }}
     >
-      <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div className="account-card overflow-hidden">
         {/* Header */}
         <div className={`bg-gradient-to-r ${quizInfo.gradient} p-4`}>
           <div className="flex justify-between items-center text-white">
             <div className="flex items-center gap-3">
-              <span className="font-semibold">{quizInfo.icon} {quizInfo.name}</span>
+              <span className="font-semibold inline-flex items-center gap-2"><QuizIcon type={quizInfo.icon} size={18} /> {quizInfo.name}</span>
               <span className="text-sm opacity-80">Question {currentQuestionIndex + 1}/{questions.length}</span>
             </div>
             <div className="flex items-center gap-2">
@@ -766,7 +767,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
         </div>
 
         {/* Progress bar */}
-        <div className="h-1 bg-gray-200">
+        <div className="h-1 bg-brand-line">
           <div
             className={`h-full bg-gradient-to-r ${quizInfo.gradient} transition-all duration-300`}
             style={{ width: `${((currentQuestionIndex + 1) / questions.length) * 100}%` }}
@@ -776,7 +777,7 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
         {/* Question */}
         <div className="p-6">
           <h3
-            className="text-lg font-bold text-gray-900 mb-6 select-none"
+            className="text-lg font-bold text-brand-fg mb-6 select-none"
             onCopy={preventCopy}
             draggable={false}
           >
@@ -794,19 +795,19 @@ export default function DashboardQuiz({ onBack, initialQuizType }: DashboardQuiz
                   draggable={false}
                   className={`w-full p-4 rounded-xl border-2 text-left transition-all select-none ${
                     isSelected
-                      ? `border-${selectedQuiz === 'info' ? 'purple' : selectedQuiz === 'proba' ? 'green' : 'red'}-500 bg-gray-50`
-                      : 'border-gray-200 hover:border-gray-300'
+                      ? `border-${selectedQuiz === 'info' ? 'purple' : selectedQuiz === 'proba' ? 'green' : 'red'}-500 bg-brand-night`
+                      : 'border-brand-line hover:border-brand-line'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center ${
                       isSelected
-                        ? 'border-gray-800 bg-gray-800 text-white'
-                        : 'border-gray-300 text-gray-500'
+                        ? 'border-brand-line bg-brand-card text-white'
+                        : 'border-brand-line text-brand-muted'
                     }`}>
                       {String.fromCharCode(65 + index)}
                     </div>
-                    <span className="font-medium text-gray-800">{option}</span>
+                    <span className="font-medium text-brand-fg">{option}</span>
                   </div>
                 </button>
               );

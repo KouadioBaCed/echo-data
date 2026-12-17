@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff, User, ArrowLeft, Loader2 } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, User, ArrowLeft, Loader2, MessageCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
+import HeroBackground from '../components/HeroBackground';
 
 type AuthMode = 'login' | 'register';
 
@@ -10,6 +12,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -26,6 +29,11 @@ export default function LoginPage() {
       return setError('Les mots de passe ne correspondent pas');
     }
 
+    const whatsappClean = whatsapp.replace(/[^\d+]/g, '');
+    if (mode === 'register' && whatsappClean.replace(/\D/g, '').length < 8) {
+      return setError('Veuillez saisir un numéro WhatsApp valide (avec l\'indicatif, ex. +225)');
+    }
+
     if (password.length < 6) {
       return setError('Le mot de passe doit contenir au moins 6 caractères');
     }
@@ -34,13 +42,14 @@ export default function LoginPage() {
 
     try {
       if (mode === 'register') {
-        await signup(email, password);
+        await signup(email, password, whatsappClean);
         setVerificationSent(true);
       } else {
         await login(email, password);
         navigate('/dashboard');
       }
     } catch (err: any) {
+      console.error("[Auth] Erreur Firebase :", err?.code, err?.message);
       console.error(err);
       switch (err.code) {
         case 'auth/email-already-in-use':
@@ -68,29 +77,29 @@ export default function LoginPage() {
 
   if (verificationSent) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-cyan-50 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
-          <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Mail className="w-8 h-8 text-teal-600" />
+      <div className="min-h-screen auth-page flex items-center justify-center px-4">
+        <div className="max-w-md w-full auth-card p-6 sm:p-8 text-center">
+          <div className="w-16 h-16 bg-teal-400/15 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Mail className="w-8 h-8 text-brand-accent" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          <h2 className="text-2xl font-bold text-brand-fg mb-4">
             Vérifiez votre email
           </h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-brand-muted mb-6">
             Un email de vérification a été envoyé à <strong>{email}</strong>.
             Cliquez sur le lien dans l'email pour activer votre compte.
           </p>
           <button
             onClick={() => navigate('/verify-email')}
-            className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300"
+            className="w-full btn-brand py-3.5 shadow-[0_0_25px_rgba(0,229,255,0.3)]"
           >
             J'ai vérifié mon email
           </button>
-          <p className="text-sm text-gray-500 mt-4">
+          <p className="text-sm text-brand-muted mt-4">
             Vous n'avez pas reçu l'email ?{' '}
             <button
               onClick={() => navigate('/verify-email')}
-              className="text-teal-600 hover:underline font-medium"
+              className="text-brand-accent hover:underline font-medium"
             >
               Renvoyer
             </button>
@@ -101,27 +110,62 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-cyan-50 flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full">
-        <Link
-          to="/"
-          className="inline-flex items-center text-gray-600 hover:text-teal-600 mb-8 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Retour au site
-        </Link>
+    <div className="min-h-screen flex auth-page">
+      {/* Panneau de marque */}
+      <aside className="theme-dark hidden lg:flex relative w-[46%] overflow-hidden hero-bg flex-col justify-between p-12">
+        <HeroBackground />
+        <div className="hero-scan"></div>
+        <img src="/logos/echodata-nav@3x.png" alt="EchoData" className="relative z-10 h-12 w-auto self-start" />
+        <div className="relative z-10 max-w-md">
+          <h2 className="text-4xl xl:text-5xl font-extrabold text-white leading-[1.1] tracking-tight mb-5">
+            Data & IA au service de vos <span className="text-gradient">Décisions</span>
+          </h2>
+          <p className="text-[#C5D3E6] text-lg leading-relaxed">
+            EchoData conçoit et déploie des solutions data sur-mesure
+            (tableaux de bord, modèles prédictifs, pipelines) et forme vos équipes.
+          </p>
+        </div>
+        <p className="relative z-10 text-sm text-brand-muted">© {new Date().getFullYear()} <span className="text-brand-cyan font-semibold">EchoData</span>. Tous droits réservés.</p>
+      </aside>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <div className="text-center mb-8">
+      {/* Formulaire */}
+      <div className="flex-1 flex items-center justify-center px-4 py-10 sm:py-12">
+      <div className="max-w-md w-full">
+        <div className="flex items-center justify-between mb-8">
+          <Link
+            to="/"
+            className="inline-flex items-center text-sm font-display font-semibold text-brand-muted hover:text-brand-accent transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Retour au site
+          </Link>
+          <ThemeToggle />
+        </div>
+
+        <div className="auth-card p-6 sm:p-9">
+          <div className="text-center mb-7">
             <img
-              src="/logos/download.png"
+              src="/logos/echodata-nav@2x.png"
+              srcSet="/logos/echodata-nav@2x.png 2x, /logos/echodata-nav@3x.png 3x"
               alt="EchoData Logo"
-              className="h-20 mx-auto mb-4"
+              className="h-10 sm:h-11 w-auto max-w-full object-contain mx-auto mb-6 lg:hidden drop-shadow-[0_1px_1.5px_rgba(8,13,28,0.45)] dark:drop-shadow-none"
             />
-            <h1 className="text-2xl font-bold text-gray-800">
+            <div className="grid grid-cols-2 p-1 rounded-xl bg-brand-navy/70 border border-brand-line mb-7 font-display text-sm font-semibold">
+              {(['login', 'register'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => { setMode(m); setError(''); }}
+                  className={`py-2.5 rounded-lg transition-all duration-300 ${mode === m ? 'bg-brand-gradient text-white shadow-[0_0_20px_rgba(0,229,255,0.3)]' : 'text-brand-muted hover:text-brand-fg'}`}
+                >
+                  {m === 'login' ? 'Se connecter' : "S'inscrire"}
+                </button>
+              ))}
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-fg tracking-tight">
               {mode === 'login' ? 'Connexion' : 'Créer un compte'}
             </h1>
-            <p className="text-gray-500 mt-2">
+            <p className="text-brand-muted mt-2">
               {mode === 'login'
                 ? 'Accédez à votre espace personnel'
                 : 'Rejoignez EchoData dès maintenant'}
@@ -129,47 +173,70 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg mb-6 text-sm">
+            <div className="bg-red-500/10 border border-red-500/30 text-red-500 dark:text-red-300 px-4 py-3 rounded-xl mb-6 text-sm">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-bold font-display text-brand-fg mb-2">
                 Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Mail className="field-icon top-1/2 -translate-y-1/2 w-5 h-5" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+                  className="field"
                   placeholder="votre@email.com"
                 />
               </div>
             </div>
 
+            {mode === 'register' && (
+              <div>
+                <label htmlFor="whatsapp" className="block text-sm font-bold font-display text-brand-fg mb-2">
+                  Numéro WhatsApp *
+                </label>
+                <div className="relative">
+                  <MessageCircle className="field-icon top-1/2 -translate-y-1/2 w-5 h-5" />
+                  <input
+                    id="whatsapp"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={whatsapp}
+                    onChange={(e) => setWhatsapp(e.target.value)}
+                    required
+                    pattern="[+0-9 ().-]{8,20}"
+                    className="field"
+                    placeholder="+225 07 XX XX XX XX"
+                  />
+                </div>
+              </div>
+            )}
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-bold font-display text-brand-fg mb-2">
                 Mot de passe
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Lock className="field-icon top-1/2 -translate-y-1/2 w-5 h-5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full pl-10 pr-12 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+                  className="field pr-12"
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-accent transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -178,17 +245,17 @@ export default function LoginPage() {
 
             {mode === 'register' && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-bold font-display text-brand-fg mb-2">
                   Confirmer le mot de passe
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Lock className="field-icon top-1/2 -translate-y-1/2 w-5 h-5" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
-                    className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+                    className="field"
                     placeholder="••••••••"
                   />
                 </div>
@@ -198,7 +265,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full btn-brand py-3.5 shadow-[0_0_25px_rgba(0,229,255,0.3)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             >
               {loading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -212,20 +279,21 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-gray-600">
+            <p className="text-brand-muted">
               {mode === 'login' ? "Pas encore de compte ?" : "Déjà un compte ?"}
               <button
                 onClick={() => {
                   setMode(mode === 'login' ? 'register' : 'login');
                   setError('');
                 }}
-                className="text-teal-600 hover:underline font-medium ml-1"
+                className="text-brand-accent hover:underline font-medium ml-1"
               >
                 {mode === 'login' ? "S'inscrire" : "Se connecter"}
               </button>
             </p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

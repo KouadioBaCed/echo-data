@@ -1,4 +1,4 @@
-import { BarChart3, Brain, Cloud, Code, Database, LineChart } from 'lucide-react';
+import { BarChart3, Brain, Check, Cloud, Code, Database, LayoutGrid, LineChart } from 'lucide-react';
 
 
 export default function Services() {
@@ -48,106 +48,119 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-48 sm:w-72 lg:w-96 h-48 sm:h-72 lg:h-96 bg-teal-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-48 sm:w-72 lg:w-96 h-48 sm:h-72 lg:h-96 bg-indigo-200/30 rounded-full blur-3xl"></div>
+    <section id="services" className="training-bg relative overflow-hidden py-16 sm:py-20 lg:py-24">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-24 -left-32 w-[32rem] h-[20rem] rounded-full bg-teal-400/15 dark:bg-teal-400/10 blur-3xl"></div>
+        <div className="absolute -bottom-32 -right-24 w-[32rem] h-[26rem] rounded-full bg-cyan-500/15 dark:bg-cyan-600/15 blur-3xl"></div>
+        <div className="dot-pattern absolute top-6 right-6 w-48 h-40 hidden md:block"></div>
+        <div className="dot-pattern absolute top-1/4 left-2 w-28 h-40 hidden md:block"></div>
+        <div className="dot-pattern absolute bottom-10 right-4 w-32 h-40 hidden md:block"></div>
+        <div className="float-tile absolute top-[52%] left-[2%] w-14 h-14 hidden lg:block [animation-delay:1s]"></div>
+        <div className="float-tile absolute top-[18%] right-[6%] w-10 h-10 hidden lg:block [animation-delay:2s]"></div>
+      </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-14 lg:mb-20">
-          <div className="inline-block mb-3 sm:mb-4">
-            <span className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10 sm:mb-14">
+          <div className="flex items-center justify-center gap-4 sm:gap-6 mb-4">
+            <span className="h-px w-12 sm:w-44 bg-gradient-to-r from-transparent to-cyan-600"></span>
+            <span className="inline-flex items-center gap-2 bg-teal-400/20 dark:bg-teal-400/10 dark:border dark:border-teal-400/30 text-cyan-700 dark:text-brand-cyan px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold font-display tracking-wide">
+              <LayoutGrid size={15} />
               NOS SERVICES
             </span>
+            <span className="h-px w-12 sm:w-44 bg-gradient-to-l from-transparent to-cyan-600"></span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-gray-900 mb-4 sm:mb-6 leading-tight px-2">
-            Nos Services <span className="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">Digitaux</span>
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-brand-fg mb-4 tracking-tight px-2">
+            Nos Services <span className="text-gradient">Digitaux</span>
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-2">
+          <p className="text-base sm:text-lg lg:text-xl text-brand-muted max-w-2xl mx-auto leading-relaxed px-2">
             Nous proposons un accompagnement complet pour la digitalisation de votre projet
             à travers des solutions data.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
                 key={index}
-                className="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 sm:hover:-translate-y-3 group border border-gray-100"
+                className="service-card group relative flex flex-col bg-brand-card rounded-3xl overflow-hidden border border-white/80 dark:border-brand-line shadow-[0_20px_50px_-25px_rgba(37,99,235,0.35)] hover:shadow-[0_28px_60px_-20px_rgba(37,99,235,0.5)] dark:hover:border-teal-400/40 transition-all duration-500 hover:-translate-y-1.5"
               >
-                {/* Image avec overlay */}
-                <div className="relative h-40 sm:h-48 lg:h-56 overflow-hidden">
+                {/* Image */}
+                <div className="relative h-36 sm:h-40 overflow-hidden">
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-teal-900/70 to-transparent"></div>
-                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-white to-gray-100 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center shadow-xl group-hover:rotate-12 transition-transform duration-300">
-                    <Icon className="text-teal-600 w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-deep/40 to-transparent"></div>
+                  <div className="neon-icon absolute top-3 right-3 sm:top-4 sm:right-4 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center">
+                    <Icon className="text-brand-cyan w-6 h-6 sm:w-7 sm:h-7" />
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 lg:p-8">
-                  <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-teal-600 transition-colors">
+                <div className="relative -mt-5 flex-1 bg-brand-card rounded-t-3xl px-5 sm:px-6 pt-5 sm:pt-6 pb-8">
+                  <h3 className="text-lg sm:text-xl lg:text-[1.35rem] font-extrabold text-brand-fg mb-2 leading-snug tracking-tight group-hover:text-cyan-600 dark:group-hover:text-brand-cyan transition-colors">
                     {service.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
+                  <p className="text-sm sm:text-[0.95rem] text-brand-muted mb-4 leading-relaxed">
                     {service.description}
                   </p>
 
-                  <ul className="space-y-2 sm:space-y-3">
+                  <ul className="space-y-2.5">
                     {service.features.map((feature, idx) => (
-                      <li key={idx} className="text-xs sm:text-sm text-gray-700 flex items-start gap-2 sm:gap-3">
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gradient-to-r from-teal-600 to-cyan-600 rounded-full flex-shrink-0 mt-1.5 sm:mt-1"></div>
+                      <li key={idx} className="text-xs sm:text-sm text-brand-light flex items-start gap-2.5">
+                        <span className="mt-0.5 flex-shrink-0 w-[18px] h-[18px] rounded-full bg-brand-gradient flex items-center justify-center shadow-[0_2px_6px_rgba(37,99,235,0.4)]">
+                          <Check size={11} strokeWidth={3} className="text-white" />
+                        </span>
                         <span className="font-medium">{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
+                <div className="corner-wave" aria-hidden="true"></div>
               </div>
             );
           })}
         </div>
 
-        {/* <div className="mt-20 bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100">
+        {/* <div className="mt-20 bg-brand-card rounded-3xl overflow-hidden shadow-2xl border border-brand-line">
           <div className="grid md:grid-cols-2 gap-0 items-center">
             <div className="p-12 lg:p-16">
-              <h3 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
-                Pourquoi choisir <span className="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">EchoData</span> ?
+              <h3 className="text-4xl md:text-5xl font-extrabold text-brand-fg mb-6 leading-tight">
+                Pourquoi choisir <span className="text-gradient">EchoData</span> ?
               </h3>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              <p className="text-lg text-brand-muted mb-8 leading-relaxed">
                 Nous combinons expertise technique, innovation et approche personnalisée pour
                 offrir des solutions qui répondent précisément à vos besoins.
               </p>
               <ul className="space-y-6">
                 <li className="flex items-start gap-4 group hover:translate-x-2 transition-transform">
-                  <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                    <div className="w-3 h-3 bg-white rounded-full"></div>
+                  <div className="w-12 h-12 bg-brand-gradient rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                    <div className="w-3 h-3 bg-brand-card rounded-full"></div>
                   </div>
                   <div>
-                    <div className="font-bold text-gray-900 mb-2 text-lg">Expertise Locale</div>
-                    <div className="text-gray-600">Connaissance approfondie du marché ivoirien et africain</div>
+                    <div className="font-bold text-brand-fg mb-2 text-lg">Expertise Locale</div>
+                    <div className="text-brand-muted">Connaissance approfondie du marché ivoirien et africain</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-4 group hover:translate-x-2 transition-transform">
-                  <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                    <div className="w-3 h-3 bg-white rounded-full"></div>
+                  <div className="w-12 h-12 bg-brand-gradient rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                    <div className="w-3 h-3 bg-brand-card rounded-full"></div>
                   </div>
                   <div>
-                    <div className="font-bold text-gray-900 mb-2 text-lg">Technologies Modernes</div>
-                    <div className="text-gray-600">Utilisation des dernières innovations technologiques</div>
+                    <div className="font-bold text-brand-fg mb-2 text-lg">Technologies Modernes</div>
+                    <div className="text-brand-muted">Utilisation des dernières innovations technologiques</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-4 group hover:translate-x-2 transition-transform">
-                  <div className="w-12 h-12 bg-gradient-to-br from-rose-500 to-rose-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                    <div className="w-3 h-3 bg-white rounded-full"></div>
+                  <div className="w-12 h-12 bg-brand-gradient rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                    <div className="w-3 h-3 bg-brand-card rounded-full"></div>
                   </div>
                   <div>
-                    <div className="font-bold text-gray-900 mb-2 text-lg">Accompagnement Continu</div>
-                    <div className="text-gray-600">Support et maintenance pour garantir votre succès</div>
+                    <div className="font-bold text-brand-fg mb-2 text-lg">Accompagnement Continu</div>
+                    <div className="text-brand-muted">Support et maintenance pour garantir votre succès</div>
                   </div>
                 </li>
               </ul>
@@ -162,13 +175,13 @@ export default function Services() {
               <div className="absolute inset-0 bg-gradient-to-br from-teal-600/95 via-cyan-600/95 to-sky-600/95 flex items-center justify-center p-12">
                 <div className="text-white text-center">
                   <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <div className="w-10 h-10 bg-white rounded-full"></div>
+                    <div className="w-10 h-10 bg-brand-card rounded-full"></div>
                   </div>
                   <h4 className="text-3xl md:text-4xl font-extrabold mb-6">Démarrez votre projet</h4>
                   <p className="mb-10 text-white/95 text-lg max-w-md mx-auto">
                     Discutons de vos besoins et trouvons ensemble la solution idéale pour votre entreprise.
                   </p>
-                  <button className="bg-white text-teal-700 py-4 px-10 rounded-xl hover:bg-gray-100 transition-all font-bold shadow-2xl hover:scale-105 transform duration-300 text-lg">
+                  <button className="bg-brand-card text-brand-accent py-4 px-10 rounded-xl hover:bg-white/5 transition-all font-bold shadow-2xl hover:scale-105 transform duration-300 text-lg">
                     Demander un devis gratuit
                   </button>
                 </div>
