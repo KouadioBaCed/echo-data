@@ -63,6 +63,7 @@ export default function DashboardPage() {
   const [loadingUserScores, setLoadingUserScores] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
   const [userAdminStatus, setUserAdminStatus] = useState<'pending' | 'approved' | 'rejected' | null>(null);
+  const [statusError, setStatusError] = useState<{ userId: string; msg: string } | null>(null);
   const [userFilter, setUserFilter] = useState<'all' | 'approved' | 'rejected'>('all');
 
   // Interactions state
@@ -208,11 +209,18 @@ export default function DashboardPage() {
 
   // Mettre à jour le statut admin d'un utilisateur
   const handleUpdateAdminStatus = async (userId: string, status: 'approved' | 'rejected') => {
-    console.log('Updating admin status:', { userId, status });
     setUpdatingStatus(userId);
-    const success = await adminService.updateUserAdminStatus(userId, status);
-    console.log('Update result:', success);
-    if (success) {
+    setStatusError(null);
+    const { ok, code } = await adminService.updateUserAdminStatus(userId, status);
+    if (!ok) {
+      setStatusError({
+        userId,
+        msg: code === 'permission-denied'
+          ? "Action refusée par Firestore : votre compte n'a pas les droits admin dans les règles de sécurité."
+          : 'Une erreur est survenue. Veuillez réessayer.',
+      });
+    }
+    if (ok) {
       // Mettre à jour l'état local
       setUsersStats(prev => prev.map(user =>
         user.user_id === userId ? { ...user, admin_status: status } : user
@@ -662,7 +670,7 @@ export default function DashboardPage() {
                             ) : (
                               <div className="space-y-4">
                                 {/* Boutons Valider/Refuser */}
-                                <div className="flex items-center gap-3 py-3 border-b border-brand-line">
+                                <div className="flex flex-wrap items-center gap-3 py-3 border-b border-brand-line">
                                   <span className="text-sm font-medium text-brand-muted">Statut candidature :</span>
                                   {updatingStatus === user.user_id ? (
                                     <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-teal-600"></div>
@@ -676,7 +684,7 @@ export default function DashboardPage() {
                                         className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                                           user.admin_status === 'approved'
                                             ? 'bg-green-500 text-white'
-                                            : 'bg-green-100 text-green-500 hover:bg-green-200'
+                                            : 'bg-green-500/15 text-green-500 hover:bg-green-500/25'
                                         }`}
                                       >
                                         <CheckCircle size={14} />
@@ -690,13 +698,18 @@ export default function DashboardPage() {
                                         className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                                           user.admin_status === 'rejected'
                                             ? 'bg-red-500 text-white'
-                                            : 'bg-red-100 text-red-500 hover:bg-red-200'
+                                            : 'bg-red-500/15 text-red-500 hover:bg-red-500/25'
                                         }`}
                                       >
                                         <XCircle size={14} />
                                         Refuser
                                       </button>
                                     </div>
+                                  )}
+                                  {statusError?.userId === user.user_id && (
+                                    <span className="text-xs text-red-500 inline-flex items-center gap-1">
+                                      <XCircle size={12} /> {statusError.msg}
+                                    </span>
                                   )}
                                 </div>
 

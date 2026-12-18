@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Règles de sécurité Firestore — EchoData
+// Un admin = un document admins/{uid} (ID du document = UID de l'utilisateur).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Profils utilisateurs
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      // Création de son propre profil, sans s'auto-valider
+      allow create: if isSelf(uid) && !('admin_status' in request.resource.data);
+      // L'utilisateur modifie son profil (WhatsApp, connexion…) mais jamais admin_status
+      allow update: if (isSelf(uid)
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['admin_status']))
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Liste des admins : lecture de sa propre entrée, gestion uniquement depuis la console
+    match /admins/{adminId} {
+      allow read: if signedIn() && (adminId == request.auth.uid || isAdmin()
+                    || resource.data.user_id == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Scores des quiz
+    match /quiz_scores/{scoreId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.user_id == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.user_id == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Messages du formulaire de contact (visiteurs non connectés autorisés à écrire)
+    match /contact_messages/{msgId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

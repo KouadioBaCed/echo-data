@@ -12,8 +12,9 @@ export default function Hero() {
       {/* Image de fond avec overlay */}
       <div className="absolute inset-0 z-0 hero-bg">
         <img
-          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop"
+          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1280&h=720&fit=crop&q=60"
           alt="Data Analytics Background"
+          decoding="async"
           className="w-full h-full object-cover opacity-[0.06] mix-blend-screen"
         />
         <svg className="hero-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">

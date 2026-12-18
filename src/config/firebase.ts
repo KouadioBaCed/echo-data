@@ -167,6 +167,10 @@ export const adminService = {
   // Vérifier si un utilisateur est admin
   async isAdmin(userId: string): Promise<boolean> {
     try {
+      // Format recommandé : document admins/{uid} (utilisé par les règles Firestore)
+      const direct = await getDoc(doc(db, 'admins', userId));
+      if (direct.exists()) return true;
+      // Ancien format : document à ID automatique avec un champ user_id
       const q = query(
         collection(db, 'admins'),
         where('user_id', '==', userId)
@@ -202,22 +206,14 @@ export const adminService = {
   },
 
   // Mettre à jour le statut admin d'un utilisateur
-  async updateUserAdminStatus(userId: string, status: 'approved' | 'rejected'): Promise<boolean> {
+  async updateUserAdminStatus(userId: string, status: 'approved' | 'rejected'): Promise<{ ok: boolean; code?: string }> {
     try {
-      console.log('Attempting to update user:', userId, 'with status:', status);
-      const userRef = doc(db, 'users', userId);
-      await setDoc(userRef, {
-        admin_status: status
-      }, { merge: true });
-      console.log('Update successful');
-      return true;
+      await setDoc(doc(db, 'users', userId), { admin_status: status }, { merge: true });
+      return { ok: true };
     } catch (error: unknown) {
-      console.error('Error updating admin status:', error);
-      if (error instanceof Error) {
-        console.error('Error message:', error.message);
-        console.error('Error name:', error.name);
-      }
-      return false;
+      const code = (error as { code?: string })?.code;
+      console.error('[Admin] Erreur mise à jour statut :', code, error);
+      return { ok: false, code };
     }
   },
 

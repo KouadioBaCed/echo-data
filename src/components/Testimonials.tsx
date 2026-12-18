@@ -53,6 +53,8 @@ export default function Testimonials() {
               {/* Photo de profil */}
               <div className="flex items-center mb-4">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={testimonial.image}
                   alt={testimonial.name}
                   className="w-16 h-16 rounded-full object-cover border-4 border-brand-line"

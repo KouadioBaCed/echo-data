@@ -25,7 +25,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 mb-10 sm:mb-14">
           <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center sm:items-start lg:pr-10">
             <img
-              src="/logos/echodata-cyan.png"
+              loading="lazy"
+              decoding="async"
+              src="/logos/echodata-nav@3x.png"
               alt="EchoData Logo"
               className="h-11 sm:h-14 w-auto mb-4 mt-2"
             />

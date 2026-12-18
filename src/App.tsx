@@ -1,10 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import LoginPage from './pages/LoginPage';
-import VerifyEmailPage from './pages/VerifyEmailPage';
-import DashboardPage from './pages/DashboardPage';
+// Pages chargées à la demande : la page d'accueil reste légère
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 import { AuthProvider } from './context/AuthContext';
 
 // Routes qui n'affichent pas la navigation et le footer
@@ -18,14 +20,16 @@ function AppContent() {
   const whatsappMessage = encodeURIComponent('Bonjour EchoData, je souhaite avoir plus d\'informations.');
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-brand-night">
       {!isAuthRoute && <Navigation />}
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-10 h-10 rounded-full border-2 border-brand-line border-t-brand-cyan animate-spin" /></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
       </Routes>
+      </Suspense>
       {!isAuthRoute && <Footer />}
 
       {/* Bouton WhatsApp flottant - uniquement sur la vitrine */}

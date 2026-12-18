@@ -81,6 +81,8 @@ export default function Training() {
               {/* Image de la formation */}
               <div className="relative h-44 sm:h-52 overflow-hidden">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={program.image}
                   alt={program.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

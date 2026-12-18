@@ -89,6 +89,8 @@ export default function Services() {
                 {/* Image */}
                 <div className="relative h-36 sm:h-40 overflow-hidden">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -168,6 +170,8 @@ export default function Services() {
 
             <div className="relative h-full min-h-[500px] overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop"
                 alt="Team collaboration"
                 className="absolute inset-0 w-full h-full object-cover"

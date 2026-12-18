@@ -48,7 +48,9 @@ export default function Contact() {
       {/* Fond : globe de données, réseau, vagues */}
       <div className="absolute inset-0 z-0 hero-bg" aria-hidden="true">
         <img
-          src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&h=1080&fit=crop"
+          loading="lazy"
+          decoding="async"
+          src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1280&h=720&fit=crop&q=60"
           alt="Contact Background"
           className="w-full h-full object-cover opacity-[0.05] mix-blend-screen"
         />
