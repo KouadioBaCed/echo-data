@@ -121,7 +121,7 @@ export default function VerifyEmailPage() {
 
           {error && (
             <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded-lg mb-4 text-sm">
-              {error}
+              <span>{error}</span>
             </div>
           )}
 
@@ -136,7 +136,7 @@ export default function VerifyEmailPage() {
               ) : (
                 <>
                   <CheckCircle className="w-5 h-5 mr-2" />
-                  J'ai vérifié mon email
+                  <span>J'ai vérifié mon email</span>
                 </>
               )}
             </button>

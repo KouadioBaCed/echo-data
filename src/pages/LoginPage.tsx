@@ -93,7 +93,7 @@ export default function LoginPage() {
             onClick={() => navigate('/verify-email')}
             className="w-full btn-brand py-3.5 shadow-[0_0_25px_rgba(0,229,255,0.3)]"
           >
-            J'ai vérifié mon email
+            <span>J'ai vérifié mon email</span>
           </button>
           <p className="text-sm text-brand-muted mt-4">
             Vous n'avez pas reçu l'email ?{' '}
@@ -158,23 +158,23 @@ export default function LoginPage() {
                   onClick={() => { setMode(m); setError(''); }}
                   className={`py-2.5 rounded-lg transition-all duration-300 ${mode === m ? 'bg-brand-gradient text-white shadow-[0_0_20px_rgba(0,229,255,0.3)]' : 'text-brand-muted hover:text-brand-fg'}`}
                 >
-                  {m === 'login' ? 'Se connecter' : "S'inscrire"}
+                  <span>{m === 'login' ? 'Se connecter' : "S'inscrire"}</span>
                 </button>
               ))}
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-fg tracking-tight">
-              {mode === 'login' ? 'Connexion' : 'Créer un compte'}
+              <span>{mode === 'login' ? 'Connexion' : 'Créer un compte'}</span>
             </h1>
             <p className="text-brand-muted mt-2">
-              {mode === 'login'
+              <span>{mode === 'login'
                 ? 'Accédez à votre espace personnel'
-                : 'Rejoignez EchoData dès maintenant'}
+                : 'Rejoignez EchoData dès maintenant'}</span>
             </p>
           </div>
 
           {error && (
             <div className="bg-red-500/10 border border-red-500/30 text-red-500 dark:text-red-300 px-4 py-3 rounded-xl mb-6 text-sm">
-              {error}
+              <span>{error}</span>
             </div>
           )}
 
@@ -271,7 +271,7 @@ export default function LoginPage() {
               ) : (
                 <>
                   <User className="w-5 h-5 mr-2" />
-                  {mode === 'login' ? 'Se connecter' : "S'inscrire"}
+                  <span>{mode === 'login' ? 'Se connecter' : "S'inscrire"}</span>
                 </>
               )}
             </button>
@@ -279,7 +279,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center">
             <p className="text-brand-muted">
-              {mode === 'login' ? "Pas encore de compte ?" : "Déjà un compte ?"}
+              <span>{mode === 'login' ? "Pas encore de compte ?" : "Déjà un compte ?"}</span>
               <button
                 onClick={() => {
                   setMode(mode === 'login' ? 'register' : 'login');
@@ -287,7 +287,7 @@ export default function LoginPage() {
                 }}
                 className="text-brand-accent hover:underline font-medium ml-1"
               >
-                {mode === 'login' ? "S'inscrire" : "Se connecter"}
+                <span>{mode === 'login' ? "S'inscrire" : "Se connecter"}</span>
               </button>
             </p>
           </div>
